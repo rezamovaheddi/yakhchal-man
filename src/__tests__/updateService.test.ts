@@ -11,8 +11,8 @@ describe('updateService', () => {
     expect(compareVersions('1.1.0', '1.1.1')).toBe(-1);
   });
 
-  test('CURRENT_APP_VERSION is 1.5.1', () => {
-    expect(CURRENT_APP_VERSION).toBe('1.5.1');
+  test('CURRENT_APP_VERSION is 1.5.2', () => {
+    expect(CURRENT_APP_VERSION).toBe('1.5.2');
   });
 
   test('checkForAppUpdates handles successful fetch with newer version', async () => {

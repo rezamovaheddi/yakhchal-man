@@ -115,6 +115,21 @@ jobs:
             exit 1
           fi
 
+      - name: Check final APK permissions for Myket
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          permissions=$("$analyzer" manifest permissions "$apk")
+          echo "$permissions"
+          if ! grep -Fxq 'android.permission.INTERNET' <<< "$permissions"; then
+            echo "::error::Could not confirm expected APK permissions"
+            exit 1
+          fi
+          if grep -Fxiq 'android.permission.REQUEST_INSTALL_PACKAGES' <<< "$permissions"; then
+            echo "::error::APK requests package installation. Blocking release for Myket."
+            exit 1
+          fi
+
       - name: 📋 Copy Built APK
         run: |
           mkdir -p build-output

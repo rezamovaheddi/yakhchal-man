@@ -1,7 +1,7 @@
 import { Linking } from 'react-native';
 import { AppReleaseInfo } from '../types';
 
-export const CURRENT_APP_VERSION = '1.5.1';
+export const CURRENT_APP_VERSION = '1.5.2';
 
 // GitHub repository info for fetching latest release
 const GITHUB_OWNER = 'rezamovaheddi';

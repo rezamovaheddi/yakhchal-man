@@ -1,6 +1,6 @@
 {
   "name": "yakhchal-man",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "main": "index.ts",
   "dependencies": {
     "@expo-google-fonts/vazirmatn": "^0.4.1",
